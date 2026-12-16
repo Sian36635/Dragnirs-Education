@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7fc">
+<title>Dragnirs Education</title>
+<style>
+:root{--bg:#f5f7fc;--card:#fff;--text:#17213a;--muted:#75809a;--line:#e7ebf3;--blue:#4169e1;--purple:#7557d9;--soft:#edf1ff;--shadow:0 12px 35px rgba(31,48,91,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 24px}
+header{height:76px;background:rgba(255,255,255,.88);border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.nav{display:flex;align-items:center;justify-content:space-between;width:100%;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 6px 15px #4169e144}.links{display:flex;gap:26px;color:#66718a;font-weight:600}.links a{color:inherit;text-decoration:none}.links a:hover{color:var(--blue)}.profile{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;color:var(--text);font-weight:650}
+.hero{padding:58px 0 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;background:var(--soft);padding:7px 11px;border-radius:30px}.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.06;letter-spacing:-2px;margin:18px 0 16px}.gradient{background:linear-gradient(100deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;max-width:560px;margin:0 0 24px}.search{display:flex;max-width:570px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:7px;box-shadow:var(--shadow)}.search input{border:0;outline:0;flex:1;min-width:0;padding:10px 12px;color:var(--text)}.search button,.primary{border:0;color:white;background:linear-gradient(110deg,var(--blue),var(--purple));border-radius:11px;padding:11px 18px;font-weight:700}.hero-art{min-height:270px;border-radius:28px;background:linear-gradient(145deg,#e9edff,#f3eefe);position:relative;overflow:hidden;padding:26px;display:flex;align-items:center;justify-content:center}.orbit{width:220px;height:220px;border:1px solid #aebaf0;border-radius:50%;display:grid;place-items:center;position:relative}.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #b5bde8;border-radius:50%;inset:23px}.orbit:after{inset:49px}.book{width:100px;height:120px;border-radius:12px 18px 18px 12px;background:linear-gradient(140deg,#4169e1,#7955d7);box-shadow:14px 14px 30px #4e5ac044;display:grid;place-items:center;color:white;font-size:35px;z-index:1}.float{position:absolute;background:white;border-radius:14px;padding:10px 13px;box-shadow:var(--shadow);font-size:13px;font-weight:750}.f1{top:28px;left:22px}.f2{right:18px;top:82px}.f3{bottom:22px;left:45px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:34px 0 18px}.section-head h2{margin:0;font-size:25px;letter-spacing:-.7px}.section-head p{margin:4px 0 0;color:var(--muted)}.text-btn{border:0;background:transparent;color:var(--blue);font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.subject{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 5px 18px rgba(31,48,91,.03);transition:.2s;cursor:pointer;text-align:left;color:inherit}.subject:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cbd4fa}.subject-top{display:flex;justify-content:space-between;align-items:start}.subject-icon{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;font-size:23px}.count{font-size:12px;color:var(--muted);background:#f5f6fa;padding:5px 9px;border-radius:20px}.subject h3{margin:15px 0 4px;font-size:17px}.subject p{margin:0;color:var(--muted);font-size:13px}.subject-foot{display:flex;justify-content:space-between;margin-top:18px;color:var(--blue);font-size:13px;font-weight:750}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:35px 0 55px}.quick-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px;display:flex;gap:13px;align-items:center}.quick-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--soft);font-size:20px}.quick-card strong{display:block}.quick-card small{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:23px 0;color:var(--muted);font-size:13px}.page{display:none;padding:35px 0 60px}.page.active{display:block}.back{border:0;background:transparent;color:var(--blue);font-weight:750;padding:0;margin-bottom:20px}.page h1{font-size:34px;margin:0 0 7px}.muted{color:var(--muted)}.tabs{display:flex;gap:8px;margin:24px 0;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 15px;font-weight:700;color:#66718a}.tab.active{background:var(--soft);color:var(--blue);border-color:#d6ddff}.lesson-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.lesson{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}.lesson h3{margin:0 0 5px}.lesson p{margin:0;color:var(--muted);font-size:13px}.lesson button{margin-top:14px;border:0;background:var(--soft);color:var(--blue);padding:8px 12px;border-radius:9px;font-weight:750}
+.content-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;max-width:780px}.content-card h2{margin-top:0}.example{background:#f5f7ff;border-left:3px solid var(--blue);padding:13px 15px;border-radius:8px;margin:15px 0}.answer{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);padding:12px;border-radius:10px;margin:9px 0}.answer.selected{border-color:var(--blue);background:var(--soft)}.result{margin-top:14px;padding:13px;border-radius:10px;background:#f1f8f3;display:none}.empty{padding:24px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:16px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-art{min-height:220px}.grid{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:1fr}.links{display:none}}
+@media(max-width:520px){.shell{padding:0 16px}.grid,.lesson-list{grid-template-columns:1fr}.hero h1{letter-spacing:-1.3px}.hero-art{min-height:190px}.section-head h2{font-size:22px}.profile{padding:8px 10px}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="shell nav">
+  <div class="brand"><div class="logo">D</div><span>Dragnirs <span class="gradient">Education</span></span></div>
+  <nav class="links"><a href="#" onclick="goHome()">Главная</a><a href="#subjects" onclick="goHome()">Предметы</a><a href="#about" onclick="goHome()">О платформе</a></nav>
+  <button class="profile" onclick="alert('Личный кабинет появится в следующем этапе разработки.')">Мой профиль</button>
+</div></header>
+<main class="shell">
+<section id="home">
+  <div class="hero">
+    <div><span class="eyebrow">✦ Учись в своём темпе</span>
+      <h1>Знания открывают<br><span class="gradient">новые возможности</span></h1>
+      <p>Изучай предметы, разбирай правила и проверяй себя. Теория и практика — в одном месте.</p>
+      <div class="search"><input id="searchInput" placeholder="Найти предмет или тему..." oninput="filterSubjects()"><button onclick="filterSubjects()">Найти</button></div>
+    </div>
+    <div class="hero-art"><div class="orbit"><div class="book">D</div></div><div class="float f1">📘 Теория</div><div class="float f2">✦ Практика</div><div class="float f3">✓ Результаты</div></div>
+  </div>
+  <div class="section-head" id="subjects"><div><h2>Выбери предмет</h2><p>Начни с интересующей тебя дисциплины</p></div><button class="text-btn" onclick="clearSearch()">Все предметы ↗</button></div>
+  <div class="grid" id="subjectGrid"></div>
+  <div class="section-head"><div><h2>Всё для эффективного обучения</h2><p>Платформа будет расти вместе с твоими знаниями</p></div></div>
+  <div class="quick">
+    <div class="quick-card"><div class="quick-icon">📖</div><div><strong>Понятная теория</strong><small>Правила, примеры и разборы</small></div></div>
+    <div class="quick-card"><div class="quick-icon">✍️</div><div><strong>Практические задания</strong><small>Закрепляй каждую изученную тему</small></div></div>
+    <div class="quick-card"><div class="quick-icon">📈</div><div><strong>Твой прогресс</strong><small>Отслеживай результаты обучения</small></div></div>
+  </div>
+</section>
+<section class="page" id="subjectPage">
+  <button class="back" onclick="goHome()">← Все предметы</button>
+  <h1 id="subjectTitle">Предмет</h1><p class="muted" id="subjectDesc"></p>
+  <div class="tabs"><button class="tab active" onclick="showTab('theory',this)">Теория</button><button class="tab" onclick="showTab('practice',this)">Практика</button><button class="tab" onclick="showTab('exam',this)">Подготовка к экзаменам</button></div>
+  <div id="lessonList" class="lesson-list"></div>
+</section>
+<section class="page" id="lessonPage">
+  <button class="back" onclick="backToSubject()">← К темам</button>
+  <h1 id="lessonTitle"></h1><p class="muted" id="lessonSub"></p><div id="lessonContent"></div>
+</section>
+</main>
+<footer><div class="shell">© 2026 Dragnirs Education · Образование доступно каждому</div></footer>
+<script>
+const subjects=[
+{name:'Русский язык',desc:'Орфография, пунктуация, грамматика и развитие речи',icon:'📚',color:'#edf1ff',topics:['Орфография: НЕ и НИ','Пунктуация: основы','Орфоэпические нормы','Состав слова и морфемика'],exam:'ОГЭ и ЕГЭ'},
+{name:'Математика',desc:'Числа, алгебра, геометрия и решение задач',icon:'📐',color:'#fff1e8',topics:['Действия с числами','Линейные уравнения','Проценты и пропорции','Графики функций'],exam:'ОГЭ и ЕГЭ'},
+{name:'История',desc:'Исторические эпохи, события и личности',icon:'🏛️',color:'#f2edff',topics:['Древний мир','Средние века','История России','Новейшая история'],exam:'ОГЭ и ЕГЭ'},
+{name:'Английский язык',desc:'Грамматика, лексика, чтение и аудирование',icon:'🔤',color:'#e9f8f3',topics:['Времена глагола','Артикли','Модальные глаголы','Словообразование'],exam:'ОГЭ и ЕГЭ'},
+{name:'Физика',desc:'Законы природы, формулы и практические задачи',icon:'⚛️',color:'#fff4df',topics:['Механика','Сила и движение','Электричество','Оптика'],exam:'ОГЭ и ЕГЭ'},
+{name:'Биология',desc:'Живые организмы, человек и окружающий мир',icon:'🧬',color:'#eaf7ed',topics:['Клетка','Генетика','Анатомия человека','Экология'],exam:'ОГЭ и ЕГЭ'},
+{name:'Химия',desc:'Вещества, реакции и химические закономерности',icon:'🧪',color:'#eaf5ff',topics:['Строение атома','Периодическая система','Химические реакции','Растворы'],exam:'ОГЭ и ЕГЭ'},
+{name:'Обществознание',desc:'Общество, право, экономика и политика',icon:'⚖️',color:'#fff0f2',topics:['Человек и общество','Экономика','Право','Политическая система'],exam:'ОГЭ и ЕГЭ'},
+{name:'Информатика',desc:'Алгоритмы, данные, программирование и сети',icon:'💻',color:'#edf0ff',topics:['Информация и кодирование','Логика','Алгоритмы','Программирование'],exam:'ОГЭ и ЕГЭ'}
+];
+let currentSubject=0,currentTopic='',currentTab='theory';
+const grid=document.getElementById('subjectGrid');
+function renderSubjects(list=subjects){grid.innerHTML='';if(!list.length){grid.innerHTML='<div class="empty">Ничего не найдено. Попробуй другое название.</div>';return}
+list.forEach(s=>{const i=subjects.indexOf(s);grid.innerHTML+=`<button class="subject" onclick="openSubject(${i})"><div class="subject-top"><div class="subject-icon" style="background:${s.color}">${s.icon}</div><span class="count">${s.topics.length} темы</span></div><h3>${s.name}</h3><p>${s.desc}</p><div class="subject-foot"><span>Открыть предмет</span><span>→</span></div></button>`})}
+function filterSubjects(){const q=document.getElementById('searchInput').value.toLowerCase().trim();renderSubjects(subjects.filter(s=>(s.name+' '+s.desc+' '+s.topics.join(' ')).toLowerCase().includes(q)))}
+function clearSearch(){document.getElementById('searchInput').value='';renderSubjects()}
+function hideAll(){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))}
+function goHome(){hideAll();document.getElementById('home').style.display='block';window.scrollTo(0,0)}
+function openSubject(i){currentSubject=i;const s=subjects[i];document.getElementById('subjectTitle').textContent=s.icon+' '+s.name;document.getElementById('subjectDesc').textContent=s.desc;hideAll();document.getElementById('subjectPage').classList.add('active');showTab('theory',document.querySelector('.tab'));window.scrollTo(0,0)}
+function showTab(tab,btn){currentTab=tab;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(btn)btn.classList.add('active');const s=subjects[currentSubject];const list=document.getElementById('lessonList');list.innerHTML='';if(tab==='exam'){list.innerHTML=`<div class="lesson"><h3>Подготовка к ${s.exam}</h3><p>Подборка экзаменационных тем и тренировочных вариантов.</p><button onclick="openTopic('Экзаменационная подготовка')">Открыть раздел</button></div>`;return}
+s.topics.forEach(t=>list.innerHTML+=`<div class="lesson"><h3>${t}</h3><p>${tab==='theory'?'Изучи основные правила и примеры.':'Закрепи знания с помощью упражнений.'}</p><button onclick="openTopic('${t.replace(/'/g,"\\'")}')">${tab==='theory'?'Изучить тему':'Начать практику'} →</button></div>`)}
+function openTopic(topic){currentTopic=topic;hideAll();document.getElementById('lessonPage').classList.add('active');document.getElementById('lessonTitle').textContent=topic;document.getElementById('lessonSub').textContent=subjects[currentSubject].name+' · '+(currentTab==='theory'?'Теория':'Практика');renderLesson();window.scrollTo(0,0)}
+function backToSubject(){hideAll();document.getElementById('subjectPage').classList.add('active');window.scrollTo(0,0)}
+function renderLesson(){const box=document.getElementById('lessonContent');if(currentTab==='practice'){box.innerHTML=`<div class="content-card"><h2>Тренировочное задание</h2><p>Выбери правильный вариант ответа.</p><p><b>В каком слове правильно поставлено ударение?</b></p><button class="answer" onclick="checkAnswer(this,false)">А) тОрты</button><button class="answer" onclick="checkAnswer(this,true)">Б) тортЫ</button><button class="answer" onclick="checkAnswer(this,false)">В) тортА</button><div class="result" id="answerResult"></div></div>`;return}
+box.innerHTML=`<div class="content-card"><h2>Изучаем тему: ${currentTopic}</h2><p>Здесь будет размещена проверенная теория по теме, объяснения простым языком, примеры и исключения.</p><div class="example"><b>Как будет устроен материал</b><br>1. Краткое объяснение правила.<br>2. Подробный разбор на примерах.<br>3. Частые ошибки и исключения.<br>4. Короткая проверка знаний.</div><p class="muted">Это демонстрационный раздел первой версии. Наполнение полноценными учебными материалами добавим следующим этапом.</p><button class="primary" onclick="showTab('practice',document.querySelectorAll('.tab')[1]);backToSubject()">Перейти к практике</button></div>`}
+function checkAnswer(btn,correct){document.querySelectorAll('.answer').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');const r=document.getElementById('answerResult');r.style.display='block';r.textContent=correct?'Верно! Ударение в слове «торты» падает на первый слог: тОрты.':'Пока неверно. Правильный вариант: тОрты. Попробуй ещё раз.'}
+renderSubjects();
+</script>
+</body></html>
